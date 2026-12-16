@@ -1,0 +1,513 @@
+/* Shared styles for all project pages. Page-specific tweaks live in project2/3/4.css */
+ 
+:root {
+    --white: #f1f2f7;
+    --pink: #e2788c;
+    --pink-text: #b23c5a; /* darker pink for text links: passes contrast on --white */
+    --blue: #83adf0;
+    --beige: #edd0ca;
+    --ink: #1c1a1b;
+    --rule: rgba(226, 120, 140, .35);
+}
+ 
+*, *::before, *::after { box-sizing: border-box; }
+ 
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.5;
+    background: var(--white);
+}
+ 
+/* Header + nav (sticky so the page is always navigable) */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(241, 242, 247, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+ 
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
+    font-size: clamp(.9rem, 1.2vw, 1rem);
+}
+ 
+.nav-name { font-weight: 600; }
+ 
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+ 
+a {
+    color: var(--pink-text);
+    text-decoration: none;
+}
+ 
+a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+ 
+a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: .25rem;
+}
+ 
+/* Page layout */
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 2.5rem) 6rem;
+}
+ 
+/* Banner: the one loud element. Beige field, big title, framed image with a pink offset block */
+.project-banner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(1.75rem, 5vw, 4rem);
+    background: var(--beige);
+    border-radius: 1.75rem;
+}
+ 
+.project-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin: 0 0 1.25rem;
+}
+ 
+.project-intro p {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.65;
+    max-width: 62ch;
+    margin: 0;
+}
+ 
+.carousel {
+    position: relative;
+    width: clamp(12rem, 24vw, 19rem);
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: .7rem .7rem 0 var(--pink);
+}
+ 
+.slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+ 
+.slide.is-active { opacity: 1; }
+ 
+.carousel-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+}
+ 
+.carousel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+ 
+/* Sections: text on the left, work on the right, a hairline between sections */
+.project-section {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+}
+ 
+.section-title {
+    grid-column: 1;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 .75rem;
+}
+ 
+.section-desc {
+    grid-column: 1;
+    font-size: .95rem;
+    line-height: 1.65;
+    max-width: 60ch;
+    margin: 0;
+}
+ 
+.gallery,
+.button-row {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+ 
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.25rem;
+}
+ 
+.gallery-image {
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+}
+ 
+.gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+ 
+/* Buttons */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+}
+ 
+.btn {
+    display: inline-block;
+    padding: .8rem 1.6rem;
+    background: var(--pink);
+    color: #000;
+    font-size: clamp(.9rem, 1.2vw, 1rem);
+    font-weight: 600;
+    border-radius: 2rem;
+    transition: background .2s ease;
+}
+ 
+.btn:hover {
+    background: var(--blue);
+    color: #000;
+    text-decoration: none;
+}
+ 
+.btn--ghost {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--pink);
+}
+ 
+.btn--ghost:hover { box-shadow: inset 0 0 0 2px var(--blue); }
+ 
+@media (max-width: 52rem) {
+    .project-banner { grid-template-columns: 1fr; }
+    .carousel { margin: 0 .7rem .7rem 0; }
+ 
+    .project-section { grid-template-columns: 1fr; grid-template-rows: none; }
+    .gallery,
+    .button-row { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+}
+ 
+/* Scroll effects (driven by reveal.js; content stays visible if JS is off) */
+header { transition: box-shadow .3s ease; }
+ 
+header.is-scrolled { box-shadow: 0 .5rem 1.5rem -.75rem rgba(28, 26, 27, .25); }
+ 
+.reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity .7s ease, transform .7s ease;
+}
+ 
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+ 
+/* Small stagger so side-by-side items arrive one after another */
+.reveal.project-box:nth-child(odd),
+.reveal.column:nth-child(2) { transition-delay: .1s; }
+.reveal.column:nth-child(3) { transition-delay: .2s; }
+ 
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- OOMAMI Eats additions ---------- */
+
+/* Banner carousel: warm cream instead of white so Remi's warmed skin reads true */
+.carousel { background: #f6eddc; }
+
+/* Small uppercase label above the banner title */
+.project-kicker {
+    margin: 0 0 .75rem;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pink-text);
+}
+
+/* Role / tools / timeline facts under the summary */
+.project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .9rem;
+}
+
+.project-facts strong { display: block; font-weight: 600; }
+
+/* Extra paragraphs inside a section's text column */
+.section-text {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.section-text .section-desc + .section-desc { margin-top: 1rem; }
+
+.section-text .section-title { margin-bottom: .75rem; }
+
+/* Work column with captions */
+.work {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.work-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 1.25rem;
+}
+
+.work-figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.work-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1rem;
+}
+
+.work-image--cream { background: #f6eddc; }
+.work-image--dark  { background: #1c1c1e; padding: 0; }
+
+.work-image img,
+.work-image video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(75vh, 38rem);
+    object-fit: contain;
+}
+
+.work-figure figcaption {
+    margin-top: .6rem;
+    font-size: .85rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.work-figure figcaption strong { color: var(--ink); }
+
+/* "Chosen" tag on the winning sketch */
+.work-figure--chosen .work-image { box-shadow: inset 0 0 0 3px #446802; }
+
+.tag {
+    display: inline-block;
+    margin-right: .4rem;
+    padding: .1rem .55rem;
+    border-radius: 1rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: #446802;
+    color: #fff;
+}
+
+.tag--muted { background: #d9d6d0; color: var(--ink); }
+
+/* Colour swatches for the palette decisions */
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+}
+
+.swatches li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.swatch {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: .4rem;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+    flex: none;
+}
+
+.swatch-arrow { color: #888; }
+
+/* Key decisions list */
+.decisions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.decisions li {
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: #fff;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.decisions strong { display: block; margin-bottom: .25rem; }
+
+/* Phone screens side by side */
+.phones .work-image { padding: 0; background: #1c1c1e; }
+.phones .work-image img { max-height: min(80vh, 42rem); }
+
+@media (max-width: 52rem) {
+    .section-text { grid-row: auto; }
+    .work { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+}
+
+.work-image--video { padding: 0; background: #f7f6f3; }
+.work-image--video video { max-height: min(75vh, 36rem); }
+.work-row--single { grid-template-columns: minmax(0, 22rem); }
+.work-row--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Sketch directions stacked vertically: image left, caption right */
+.work-stack { display: grid; gap: 1rem; }
+.work-stack .work-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+}
+.work-stack .work-image img { max-height: 14rem; }
+.work-stack figcaption { margin-top: 0; font-size: .95rem; }
+.work-stack .tag { display: table; margin: 0 0 .4rem; }
+@media (max-width: 30rem) {
+    .work-stack .work-figure { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); }
+}
+
+/* Check-in video framed at the phone's own proportions (720 x 1560) */
+.work-row--single { grid-template-columns: minmax(0, 18rem); }
+.work-image--video {
+    aspect-ratio: 720 / 1560;
+    width: 100%;
+    max-height: none;
+    border-radius: 1.75rem;
+    box-shadow: 0 0 0 .5rem #1c1c1e;
+    margin: .5rem;
+}
+.work-image--video video {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+.work-row--single { justify-content: center; }
+
+/* Pose cards: same box size so the two line up */
+.work-row--poses .work-image { aspect-ratio: 4 / 3; }
+.work-row--poses .work-image img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+
+/* Decision cards: three across on wide screens, one column on narrow, never an uneven 2 + 1 */
+.decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 64rem) { .decisions { grid-template-columns: 1fr; } }
+
+/* Decisions listed under the section text instead of as cards */
+.decisions--stacked {
+    grid-template-columns: 1fr;
+    gap: .9rem;
+    margin-top: 1rem;
+}
+.decisions--stacked li {
+    padding: 0 0 0 .9rem;
+    background: none;
+    border-left: 3px solid #446802;
+    border-radius: 0;
+    font-size: .95rem;
+}
+
+/* Image card stretches to the height of the text beside it */
+.work--fill { align-self: stretch; }
+.work--fill .work-figure,
+.work--fill .work-image { height: 100%; }
+@media (max-width: 52rem) {
+    .work--fill .work-figure,
+    .work--fill .work-image { height: auto; }
+}
+
+/* Sketch-to-final evolution, stacked top to bottom with down arrows */
+.evolution {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    padding: 1.5rem clamp(1rem, 4vw, 3rem);
+}
+.evo-step {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+.evolution .evo-step img { width: 100%; max-height: 9.5rem; object-fit: contain; }
+.evo-step span { font-size: .95rem; color: #555; }
+.evo-step strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.evo-arrow {
+    width: 9.5rem;
+    text-align: center;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--ink);
+}
+.evolution { align-items: center; justify-content: center; }
+.evo-step { width: min(100%, 24rem); grid-template-columns: 9.5rem minmax(0, 1fr); }
+.evo-arrow { width: min(100%, 24rem); padding-right: calc(min(100%, 24rem) - 9.5rem); font-size: 2rem; font-weight: 300; }
