@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Vanessa Pham">
-  <meta name="description" content="Findy, an iOS AI guide that helps seniors learn and navigate unfamiliar technology.">
+  <meta name="description" content="How talking to seniors in person turned Findy from an assistant that does things for you into a guide that teaches you.">
   <title>Findy | Vanessa Pham</title>
- 
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -23,62 +23,301 @@
       </ul>
     </nav>
   </header>
- 
+
   <main class="project">
     <section class="project-banner" aria-labelledby="project-title">
       <div class="project-intro">
         <h1 id="project-title" class="project-title">Findy</h1>
-        <p>Many digital tools are not designed with older adults in mind, leading to frustration and digital exclusion for seniors. Existing solutions fall short: they either over-simplify systems into clunky, high-contrast blocks that lack modern functionality, or they automate tasks completely, missing the opportunity to teach. Built into iOS, Findy is an AI guide that lives on a senior's iPhone and walks them through the unfamiliar so they learn, build confidence, and stay independent.</p>
+        <p class="fd-tagline">An AI guide, built into iOS, that teaches seniors their iPhone instead of using it for them.</p>
+        <p>We started out designing the opposite. This is the story of how a survey that didn’t add up, two senior centers, and a flower named Lumi changed our minds.</p>
       </div>
       <div class="carousel">
         <figure class="slide is-active">
-          <div class="carousel-image"><img src="Icon1.png" alt="Findy mascot, pose 1"></div>
+          <div class="carousel-image"><img src="Icon1.png" alt="Findy waving hello"></div>
         </figure>
         <figure class="slide">
-          <div class="carousel-image"><img src="Icon2.png" alt="Findy mascot, pose 2"></div>
+          <div class="carousel-image"><img src="Icon2.png" alt="Findy wearing sunglasses"></div>
         </figure>
         <figure class="slide">
-          <div class="carousel-image"><img src="Icon3.png" alt="Findy mascot, pose 3"></div>
+          <div class="carousel-image"><img src="Icon3.png" alt="Findy looking through a magnifying glass"></div>
         </figure>
       </div>
     </section>
- 
-    <section class="project-section" aria-labelledby="section-1-title">
-      <h2 id="section-1-title" class="section-title">Low-Fidelity Concept Frames</h2>
-      <p class="section-desc">We first envisioned Findy as a B2B assistant who would complete tasks for seniors, seeing that current senior modes do not effectively eliminate the frustrations of technology for the group. We then proceeded with a scenario where Findy helps the user easily order groceries online.</p>
- 
-      <div class="gallery">
-        <div class="gallery-image"><img src="Lofi1.png" alt="Low-fidelity frame 1"></div>
-        <div class="gallery-image"><img src="Lofi2.png" alt="Low-fidelity frame 2"></div>
-        <div class="gallery-image"><img src="Lofi3.png" alt="Low-fidelity frame 3"></div>
+
+    <!-- 1. The problem -->
+    <section class="fd-chapter fd-split" aria-labelledby="problem">
+      <div>
+      <h2 id="problem" class="fd-h2">It started with our grandparents’ phones</h2>
+      <p>Brainstorming ways to help people navigate the unknown, our team kept coming back to the same memory: helping our grandparents with their phones. What made it work was having someone patient beside them.</p>
+      <p>Many seniors don’t have that person nearby. As more of daily life moves onto a screen, they are left to work out unfamiliar systems alone, and it leaves them feeling three things.</p>
+      </div>
+      <ul class="fd-feelings">
+        <li><strong>Confusion</strong>Screens don’t make it clear where you are or how to get back.</li>
+        <li><strong>Exclusion</strong>Products are rarely made with older adults in mind.</li>
+        <li><strong>Frustration</strong>There is too much on screen, and any tap could be the wrong one.</li>
+      </ul>
+    </section>
+
+    <section class="fd-chapter fd-split" aria-labelledby="market">
+      <div>
+        <h2 id="market" class="fd-h2">Existing tools make seniors choose between simple and capable</h2>
+        <p>We mapped what was already out there. The easy options strip the phone down. iOS’s own accessibility mode is too broad: it takes features away and can still leave people lost. Uber’s senior mode is too narrow: it fixes one app, not the problem.</p>
+        <p>The capable options, like ChatGPT, expect you to already know how to use them. The top right corner, powerful and easy, was nearly empty.</p>
+      </div>
+      <figure class="fd-map">
+        <div class="fd-plot" role="img" aria-label="Map of products by ease of use and capability. ChatGPT is capable but hard to use. Caregiver apps are hard to use and less capable. GrandPad and iOS accessibility are easy but less capable. Siri and Be My Eyes are fairly easy and fairly capable. Findy aims to be easier than Siri and about as capable as Siri and Be My Eyes, but less capable than ChatGPT.">
+          <span class="fd-axis t">High capability</span><span class="fd-axis b">Low capability</span><span class="fd-axis l">Hard to use</span><span class="fd-axis r">Easy to use</span>
+          <i class="fd-dot" style="left:36%;top:18%;font-style:normal"><span>ChatGPT</span></i>
+          <i class="fd-dot" style="left:62%;top:24%;font-style:normal"><span>Be My Eyes</span></i>
+          <i class="fd-dot" style="left:69%;top:36%;font-style:normal"><span>Siri</span></i>
+          <i class="fd-dot" style="left:30%;top:60%;font-style:normal"><span>Caregiver apps</span></i>
+          <i class="fd-dot" style="left:70%;top:72%;font-style:normal"><span>GrandPad</span></i>
+          <i class="fd-dot right" style="left:90%;top:61%;font-style:normal"><span>iOS accessibility</span></i>
+          <i class="fd-dot us" style="left:82%;top:30%;font-style:normal"><span>Our goal</span></i>
+        </div>
+        <figcaption>Where we placed each product during our competitive analysis.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. First idea -->
+    <section class="fd-chapter fd-split" aria-labelledby="first-idea">
+      <div>
+        <h2 id="first-idea" class="fd-h2">So our first idea was to do it all for them</h2>
+        <p>If technology is frustrating, take the technology away. Our low-fidelity concept was a B2B assistant that completed tasks on a senior’s behalf. We worked it through with one scenario, ordering groceries online.</p>
+        <p>You say you need tomatoes, pick one from a list, and the order is on its way. The grocery app never appears. At the time, that felt like the whole point.</p>
+      </div>
+      <div class="fd-phones">
+        <figure class="fd-phone"><img src="findy/lofi-ask.webp" width="275" height="603" alt="Low-fidelity screen. The assistant asks how it can help, and the user says they need to order some tomatoes." loading="lazy"><figcaption>Say what you need</figcaption></figure>
+        <figure class="fd-phone"><img src="findy/lofi-options.webp" width="275" height="603" alt="Low-fidelity screen. The assistant lists four kinds of tomato with prices." loading="lazy"><figcaption>Pick from a short list</figcaption></figure>
+        <figure class="fd-phone"><img src="findy/lofi-done.webp" width="275" height="603" alt="Low-fidelity screen reading Success, order arriving in a number of minutes." loading="lazy"><figcaption>Done, with nothing learned</figcaption></figure>
       </div>
     </section>
- 
-    <section class="project-section" aria-labelledby="section-2-title">
-      <h2 id="section-2-title" class="section-title">Mid-Fidelity Wireframes</h2>
-      <p class="section-desc">After receiving the chance to speak to many seniors and hear their perspectives, we realized our initial approach was wrong. Many seniors still desire to learn, connect, and grow with technology, rather than minimize usage. Our focus shifted to designing an assistant that supports seniors navigating through the unfamiliar.</p>
- 
-      <div class="gallery">
-        <div class="gallery-image"><img src="MidFi1.png" alt="Mid-fidelity wireframe 1"></div>
-        <div class="gallery-image"><img src="MidFi2.png" alt="Mid-fidelity wireframe 2"></div>
-        <div class="gallery-image"><img src="MidFi3.png" alt="Mid-fidelity wireframe 3"></div>
-        <div class="gallery-image"><img src="MidFi4.jpg" alt="Mid-fidelity wireframe 4"></div>
+
+    <!-- 3. Research -->
+    <section class="fd-chapter" aria-labelledby="research">
+      <div class="fd-split">
+        <div>
+          <h2 id="research" class="fd-h2">Then our survey told us there was no problem</h2>
+          <p>We surveyed 15 seniors, and 73.3% said they rarely feel frustrated or overwhelmed by their device.</p>
+          <p>That didn’t match our own families, or the reason we started. Either we were wrong about the problem, or a survey was the wrong way to ask about it.</p>
+        </div>
+        <div class="fd-survey">
+          <p>How often do you feel frustrated or overwhelmed with your device?</p>
+          <ul class="fd-bars">
+            <li>Daily<i style="width:13.3%"></i><b>13.3%</b></li>
+            <li>A few times a week<i style="width:6.7%"></i><b>6.7%</b></li>
+            <li class="big">Rarely<i style="width:73.3%"></i><b>73.3%</b></li>
+            <li>Never<i style="width:6.7%"></i><b>6.7%</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fd-split fd-inperson">
+        <figure class="fd-photo"><img src="findy/photo-group.webp" width="518" height="287" alt="A group of seniors around a large table, several with their hands raised." loading="lazy"><figcaption>Our group discussion at a senior center.</figcaption></figure>
+        <div>
+          <h2 class="fd-h2">We went to meet them in person instead</h2>
+          <p>Face to face, the answers changed. Seniors didn’t engage with a form, but they opened up in conversation. That is where we finally heard why and where they get stuck.</p>
+          <ul class="fd-counts">
+            <li><b>8</b> interviews</li>
+            <li><b>2</b> senior centers</li>
+            <li><b>1</b> group discussion</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fd-split fd-inperson fd-expert">
+        <div style="align-self:start">
+          <h3 class="fd-h3">We checked what we heard with an expert</h3>
+        </div>
+        <div>
+          <p>We also spoke with Susan Turk Charles, a professor of psychological science who specializes in aging. Her advice and our interviews pointed to the same three insights, and every major design decision that follows traces back to one of them.</p>
+        </div>
+      </div>
+
+      <h2 class="fd-h2 fd-inperson">Three insights we took from the research</h2>
+      <ol class="fd-insights">
+        <li><h3 class="fd-h3">There is no one-size-fits-all senior</h3><p>Some of the people we met actively use AI. Others couldn’t find an app on their home screen. Designing for “seniors” as one group would fail both.</p></li>
+        <li><h3 class="fd-h3">The barrier is overwhelm, not ability</h3><p>One participant was overwhelmed almost instantly, by the visual clutter and by the fear of doing something wrong. What stopped her wasn’t a lack of ability.</p></li>
+        <li><h3 class="fd-h3">When support takes over, learning stops</h3><p>A 90-year-old participant told us about family members who take the phone and fix the problem. It gets fixed, but she never learns how.</p></li>
+      </ol>
+
+      <div class="fd-persona">
+        <header>
+          <h3 class="fd-h3">We designed for Margaret</h3>
+          <p>Our persona is a 74-year-old retired elementary school teacher who lives on her own and uses her phone every day. She isn’t avoiding technology. She wants to be good at it.</p>
+        </header>
+        <img src="findy/findy-thumb-hd.webp" width="599" height="765" alt="" loading="lazy">
+        <div><h4 class="fd-h3">What gets in her way</h4><ul><li>Updates that move things around</li><li>Clutter that makes her hesitate to tap</li><li>Help that takes over instead of teaching</li><li>Fear of mistakes she can’t undo</li></ul></div>
+        <div><h4 class="fd-h3">What she wants</h4><ul><li>To try new apps, like Uber and WhatsApp, with confidence</li><li>To solve problems without calling family</li><li>To feel capable, not overwhelmed</li></ul></div>
       </div>
     </section>
- 
-    <section class="project-section" aria-labelledby="section-3-title">
-      <h2 id="section-3-title" class="section-title">High-Fidelity Screens</h2>
-      <p class="section-desc">Yes, technology can be frustrating for seniors, but that doesn’t mean it should be avoided completely. Our finished prototype presents a version of Findy that walks alongside the user, guiding them rather than controlling them. Feel free to explore Findy’s features!</p>
- 
-      <div class="button-row">
-        <a href="https://www.figma.com/proto/h7YwXbEpCVugqJq2vqtQSb/Findy?node-id=6-6595&t=3bBwTtOGDUdpuleS-1&starting-point-node-id=6%3A6595" class="btn">View Prototype</a>
-        <a href="https://www.figma.com/deck/BAes0gFWsWLzl3LX6tk4b5/Findy-Case-Study?node-id=2001-543&t=nV6rTypQ74vEanvA-1" class="btn btn--ghost">View Case Study</a>
+
+    <!-- 4. The pivot -->
+    <section class="fd-pivot" aria-labelledby="pivot">
+      <div>
+        <div class="words">
+          <h2 id="pivot" class="fd-h2">We were building the family member who grabs the phone</h2>
+          <p>Our first concept did exactly what the third insight warned us about. It removed the frustration by removing the senior.</p>
+          <p>So we changed the question. How can we help seniors overcome the overwhelm of everyday technology, while keeping them empowered and in control?</p>
+        </div>
+        <img src="findy/findy-pointing-hd.webp" width="642" height="765" alt="The Findy mascot pointing back up at the question." loading="lazy">
       </div>
+    </section>
+
+    <!-- 5. Mascot -->
+    <section class="fd-chapter" aria-labelledby="mascot">
+      <h2 id="mascot" class="fd-h2">A new job needed a new face</h2>
+      <p>Through mid-fidelity, our guide was Lumi, a flower in glasses. We tried Lumi in several colors. The trouble was never how it looked. A flower had nothing to do with finding your way around a phone.</p>
+      <div class="fd-swap">
+        <div>
+          <div class="art"><img src="findy/lumi.webp" width="420" height="414" alt="Lumi, a pale blue flower with glasses and a small smile." loading="lazy"></div>
+          <h3 class="fd-h3">Lumi, the flower</h3>
+          <ul><li>Felt familiar and cute</li><li>Had no connection to what the product does</li><li>Decorated the screen without telling anyone what it was for</li></ul>
+        </div>
+        <div>
+          <div class="art"><img src="findy/findy-wave-hd.webp" width="512" height="771" alt="Findy, a two-tone blue character, waving hello." loading="lazy"></div>
+          <h3 class="fd-h3">Findy, the guide</h3>
+          <ul><li>Nods to Finder on the Mac, so it feels at home on an Apple device and easy to trust</li><li>Says what it’s for: helping you find your way</li><li>Has a face and a body, so it reads as a helper, the human connection seniors told us they wanted</li></ul>
+        </div>
+      </div>
+      <h3 class="fd-h3">The change let the mascot do some work</h3>
+      <p>A flower can only sit there. Findy can wear headphones, pick up a magnifying glass, or open a laptop, so the button shows what is happening before anyone reads a word.</p>
+      <ul class="fd-states">
+        <li><img src="findy/state-ask-hd.webp" width="900" height="253" alt="Ask Findy button. Findy is waving." loading="lazy">Waves when it’s ready</li>
+        <li><img src="findy/state-listening-hd.webp" width="900" height="253" alt="Listening button. Findy is wearing headphones." loading="lazy">Puts on headphones to listen</li>
+        <li><img src="findy/state-thinking-hd.webp" width="900" height="253" alt="Thinking button. Findy is holding a magnifying glass." loading="lazy">Searches while it thinks</li>
+        <li><img src="findy/state-assisting-hd.webp" width="900" height="253" alt="Assisting button. Findy is at a laptop." loading="lazy">Sits down to work with you</li>
+      </ul>
+    </section>
+
+    <!-- 6. Decisions -->
+    <section class="fd-chapter" aria-labelledby="decisions">
+      <h2 id="decisions" class="fd-h2">Four decisions, and what we heard that led to each</h2>
+      <p>We built Findy into iOS so seniors could keep the phone they already know and trust. Then we worked through how it should behave there.</p>
+
+      <article class="fd-decision">
+        <div class="words">
+          <h3 class="fd-h3">Dim everything except the next step</h3>
+          <p>Findy darkens the screen and leaves only what matters lit. The real app stays visible underneath, so Margaret learns where things are in WhatsApp itself, not in a simplified copy of it.</p>
+          <p class="fd-because">Because the barrier is overwhelm, not ability.</p>
+        </div>
+        <div class="fd-phones two">
+          <figure class="fd-phone"><img src="findy/screen-spotlight.webp" width="318" height="683" alt="A WhatsApp chat dimmed, with only the messages the user sent left bright." loading="lazy"><figcaption>Only her own messages stay lit</figcaption></figure>
+          <figure class="fd-phone"><img src="findy/screen-unsend.webp" width="354" height="754" alt="A dimmed chat with the Unsend button and one message highlighted. Findy says to click the Unsend button." loading="lazy"><figcaption>Findy points, she taps</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="fd-decision">
+        <div class="words">
+          <h3 class="fd-h3">Keep help on screen, but let her call for it</h3>
+          <p>One large button sits on the home screen. Inside other apps it shrinks to a small Findy she can drag out of the way. It never interrupts, and she never has to go looking for it.</p>
+          <p class="fd-because">Because when support takes over, learning stops.</p>
+        </div>
+        <div class="fd-phones two">
+          <figure class="fd-phone"><img src="findy/screen-home.webp" width="250" height="547" alt="iPhone home screen with a large Ask Findy button above the dock." loading="lazy"><figcaption>Always on the home screen</figcaption></figure>
+          <figure class="fd-phone"><img src="findy/screen-drag.webp" width="346" height="754" alt="Tutorial over a chat. Findy says: Sometimes I’m here! You can drag me anywhere." loading="lazy"><figcaption>Movable inside any app</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="fd-decision">
+        <div class="words">
+          <h3 class="fd-h3">Ask before anything that feels permanent</h3>
+          <p>Before a purchase or a jump to another app, Findy stops and says what is about to happen. Cancel, continue, and Ask Question are always there together, so saying “I’m not sure” is as easy as saying yes.</p>
+          <p class="fd-because">Because Margaret worries about mistakes she can’t undo.</p>
+        </div>
+        <div class="fd-phones two">
+          <figure class="fd-phone"><img src="findy/screen-buy-again.webp" width="346" height="754" alt="Findy shows a vacuum the user bought before, with Cancel, Add to Cart, and Ask Question buttons." loading="lazy"><figcaption>Starts from what she knows</figcaption></figure>
+          <figure class="fd-phone"><img src="findy/screen-final-check.webp" width="312" height="683" alt="Findy asks for one final check before a purchase, with Cancel, Confirm, and Ask Question buttons." loading="lazy"><figcaption>One last check before paying</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="fd-decision">
+        <div class="words">
+          <h3 class="fd-h3">Let each person set Findy up their way</h3>
+          <p>Findy’s first question is how you’d like to talk to it. Then you choose your button size by looking at real buttons instead of digging through settings.</p>
+          <p class="fd-because">Because there is no one-size-fits-all senior.</p>
+        </div>
+        <div class="fd-phones">
+          <figure class="fd-phone"><img src="findy/screen-hello.webp" width="313" height="683" alt="Findy waves and says: Hello! I’m down here, let’s customize me." loading="lazy"><figcaption>A friendly start</figcaption></figure>
+          <figure class="fd-phone"><img src="findy/screen-chat-preference.webp" width="313" height="683" alt="Findy asks how the user would prefer to chat, talking or typing." loading="lazy"><figcaption>Talking or typing</figcaption></figure>
+          <figure class="fd-phone"><img src="findy/screen-button-size.webp" width="313" height="683" alt="Findy asks which of two button sizes looks better." loading="lazy"><figcaption>Pick by eye</figcaption></figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. Testing -->
+    <section class="fd-chapter" aria-labelledby="testing">
+      <div class="fd-split">
+        <div>
+          <h2 id="testing" class="fd-h2">Watching people use it showed us what was missing</h2>
+          <p>We went back with our mid-fidelity prototype, with Lumi still in it, and sat beside seniors as they tried it. Text and buttons were too small, and we had guided people in without giving them a way out.</p>
+        </div>
+        <figure class="fd-photo"><img src="findy/photo-testing.webp" width="550" height="308" alt="An older woman pointing at a phone prototype on a laptop screen." loading="lazy"><figcaption>A participant working through the messaging prototype.</figcaption></figure>
+      </div>
+      <div class="fd-ba">
+        <div>
+          <h3 class="fd-h3">Unsending a message</h3>
+          <div class="fd-phones two">
+            <figure class="fd-phone framed"><img src="findy/before-unsend.webp" width="207" height="424" alt="Earlier version with Lumi. A small instruction bubble sits over the middle of the chat with no way to close it." loading="lazy"><figcaption><strong>Before</strong>Default iOS button size, hard to read, and no way to exit.</figcaption></figure>
+            <figure class="fd-phone"><img src="findy/screen-unsend.webp" width="354" height="754" alt="Final version with Findy. The instruction is at the top with Back and Hide buttons." loading="lazy"><figcaption><strong>After</strong>A larger button, plus Back and Hide in the same place every time.</figcaption></figure>
+          </div>
+        </div>
+        <div>
+          <h3 class="fd-h3">Choosing a park</h3>
+          <div class="fd-phones two">
+            <figure class="fd-phone framed"><img src="findy/before-parks.webp" width="229" height="470" alt="Earlier version with Lumi. Park cards fold open to reveal Select and Details buttons." loading="lazy"><figcaption><strong>Before</strong>Cards that folded open, and no exit button.</figcaption></figure>
+            <figure class="fd-phone"><img src="findy/screen-parks.webp" width="346" height="754" alt="Final version. Three parks in a plain list, each with one Open in Maps button." loading="lazy"><figcaption><strong>After</strong>Everything visible at once, one clear action for each park, and a way out.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final -->
+    <section class="fd-chapter" aria-labelledby="final">
+      <h2 id="final" class="fd-h2">What it’s like to have Findy beside you</h2>
+      <p>Two everyday moments from our high-fidelity prototype. In both, Margaret makes every choice and does the tapping.</p>
+      <div class="fd-flow">
+        <h3 class="fd-h3">She texts the wrong person</h3>
+        <ol class="fd-strip" tabindex="0" aria-label="Messaging flow, four screens">
+          <li><figure class="fd-phone"><img src="findy/screen-wrong-person.webp" width="346" height="753" alt="The user says: I sent my message to the wrong person. Help." loading="lazy"><figcaption>She tells Findy what happened, in her own words.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-undo-options.webp" width="312" height="683" alt="Findy offers two choices: undo send entirely, or resend to another user." loading="lazy"><figcaption>Findy explains her options in plain language.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-spotlight.webp" width="318" height="683" alt="Only the user’s own messages are lit." loading="lazy"><figcaption>The chat dims so she can find the message.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-unsend.webp" width="354" height="754" alt="The Unsend button is highlighted." loading="lazy"><figcaption>She unsends it herself, and knows how for next time.</figcaption></figure></li>
+        </ol>
+      </div>
+      <div class="fd-flow">
+        <h3 class="fd-h3">She wants to get out to a park</h3>
+        <ol class="fd-strip" tabindex="0" aria-label="Park and ride flow, five screens">
+          <li><figure class="fd-phone"><img src="findy/screen-ask-park.webp" width="276" height="603" alt="The user says: I want to go to a park nearby." loading="lazy"><figcaption>She asks out loud from the home screen.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-parks.webp" width="346" height="754" alt="Three nearby parks with distances." loading="lazy"><figcaption>Three nearby choices, not a full search page.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-transport.webp" width="276" height="603" alt="Findy asks how to get there: driving, walking, or rideshare." loading="lazy"><figcaption>She decides how to get there.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-uber-handoff.webp" width="275" height="603" alt="Findy says it is redirecting to Uber, with Cancel, Proceed, and Ask Question." loading="lazy"><figcaption>Findy warns her before opening another app.</figcaption></figure></li>
+          <li><figure class="fd-phone"><img src="findy/screen-uber-trip.webp" width="312" height="683" alt="The real Uber screen with Findy’s tip: if everything seems okay, select Choose Uber Go." loading="lazy"><figcaption>In Uber itself, Findy stays to point the way.</figcaption></figure></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. Reflection -->
+    <section class="fd-end" aria-labelledby="reflection">
+      <div class="fd-chapter" style="padding:0">
+        <h2 id="reflection" class="fd-h2">The method has to fit the user, not the other way around</h2>
+        <p>That was true of our research before it was true of our design. A survey told us nothing was wrong. Sitting down with people told us we were solving the wrong problem.</p>
+        <p>Findy won first place in the Design @ UCI case study competition. If we kept going, these would come next:</p>
+        <ul>
+          <li>Support for every app seniors use</li>
+          <li>Dimming and spotlighting that adapts to any screen with AI</li>
+          <li>More accessibility choices during setup</li>
+        </ul>
+        <div class="fd-buttons">
+          <a href="https://www.figma.com/proto/h7YwXbEpCVugqJq2vqtQSb/Findy?node-id=6-6595&amp;t=3bBwTtOGDUdpuleS-1&amp;starting-point-node-id=6%3A6595" class="btn">View Prototype</a>
+          <a href="https://www.figma.com/deck/BAes0gFWsWLzl3LX6tk4b5/Findy-Case-Study?node-id=2001-543&amp;t=nV6rTypQ74vEanvA-1" class="btn btn--ghost">View Case Study</a>
+        </div>
+      </div>
+      <img src="findy/findy-desk-hd.webp" width="694" height="771" alt="Findy working at a small desk with a laptop." loading="lazy">
     </section>
   </main>
- 
+
   <script src="project.js"></script>
   <script src="reveal.js"></script>
 </body>
 </html>
- 
