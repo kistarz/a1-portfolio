@@ -221,7 +221,8 @@ a:focus-visible {
 .project-box--featured .project-overlay p { max-width: 60ch; }
 
  
-.project-box img {
+.project-box img,
+.project-box video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -293,3 +294,4 @@ header.is-scrolled { box-shadow: 0 .5rem 1.5rem -.75rem rgba(28, 26, 27, .25); }
  
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
+}
